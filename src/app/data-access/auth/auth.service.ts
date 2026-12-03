@@ -29,7 +29,7 @@ export class AuthService {
     const { error } = await this.supabase.client.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: window.location.origin },
+      options: { emailRedirectTo: this.appUrl() },
     });
     if (error) throw error;
   }
@@ -38,10 +38,18 @@ export class AuthService {
     const { error } = await this.supabase.client.auth.resetPasswordForEmail(
       email,
       {
-        redirectTo: window.location.origin,
+        redirectTo: this.appUrl(),
       },
     );
     if (error) throw error;
+  }
+
+  /**
+   * The app's root under its base href (/lichen/ on GitHub Pages). The bare origin is a
+   * different site, and the shared auth-email hook tells Lichen's emails apart by this path.
+   */
+  private appUrl(): string {
+    return document.baseURI;
   }
 
   async updatePassword(password: string): Promise<void> {
