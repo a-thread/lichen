@@ -85,9 +85,9 @@ need those redirect URLs to work.
 
 ## Deploying
 
-Pushes to `main` deploy automatically via GitHub Actions. Add `SUPABASE_URL` and
-`SUPABASE_ANON_KEY` as repo secrets first — they're injected at build time so real credentials
-never get committed.
+Pushes to `main` deploy automatically via GitHub Actions. The project URL and publishable key in
+`environment.ts` are public by design: row-level security on `note` is what keeps notes private.
+Lichen shares its Supabase project with Elysia, which keeps the shopping list in a Lichen note.
 
 ## What's not here yet
 
